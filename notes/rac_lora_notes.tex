@@ -1,0 +1,275 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{assumption}{Assumption}
+\newtheorem{remark}{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ip}[2]{\langle #1, #2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\lmin}{\lambda_{\min}^{H}}
+\newcommand{\use}[1]{\quad\text{\small\textcolor{blue!60!black}{[#1]}}}
+
+\title{Convergence of RAC-LoRA with gradient descent:\\ a step-by-step re-derivation}
+\author{Ruiyang Ge}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+These notes re-derive, from scratch, the gradient-descent convergence results of
+Randomized Asymmetric Chain of LoRA (RAC-LoRA; Malinovsky et al., arXiv:2410.08305) in the
+smooth non-convex and Polyak--{\L}ojasiewicz (PL) settings, and the analogous result for
+Bernoulli-LoRA (Sokolov et al., arXiv:2508.03820). Every inequality is tagged with the
+assumption or lemma it uses, shown in \use{brackets}. I also spell out exactly where the
+randomness of the sketch is needed, which explains why plain LoRA and a non-randomized chain
+do not converge to the full fine-tuning solution. The numerical checks are in the
+accompanying repository (\texttt{experiments/}). This is my own derivation; any errors are
+mine, and constants may be presented differently from the papers.
+\end{abstract}
+
+\section{Setting}
+
+Let $f:\R^{m\times n}\to\R$ be the fine-tuning loss of one weight matrix, with
+$\ip{X}{Y}=\tr(X^\top Y)$ and $\norm{\cdot}$ the Frobenius norm. Full-parameter fine-tuning
+(FPFT) by gradient descent is $W^{t+1}=W^t-\gamma\nabla f(W^t)$.
+
+\paragraph{LoRA.} LoRA freezes $W^0$ and trains $W=W^0+\tfrac{\alpha}{r}BA$ with
+$B\in\R^{m\times r}$, $A\in\R^{r\times n}$. The reachable set is
+$W^0+\{\Delta:\operatorname{rank}\Delta\le r\}$, so if every minimizer $W^\star$ has
+$\operatorname{rank}(W^\star-W^0)>r$, LoRA cannot reach $f^\star$ whatever optimizer is
+used. This is an expressivity limit, not an optimization one.
+
+\paragraph{Chain of LoRA.} A chain repeatedly trains a LoRA block, merges it into the weights,
+$W^{t+1}=W^t+\tfrac{\alpha}{r}\hat B^t\hat A^t$, and restarts. The sum of merged blocks can
+have any rank, so the expressivity limit disappears. Whether the chain actually
+\emph{converges} to a minimizer of $f$ is a separate question.
+
+\paragraph{RAC-LoRA (right sketch).} At every step $t$, draw a fresh $A_S^t\sim\mathcal D$,
+independently of the past. Freeze it, and train only $B$, starting from $B=0$, on
+$B\mapsto f(W^t+\tfrac{\alpha}{r}BA_S^t)$. Then merge the result. The left sketch is
+symmetric: freeze $B_S^t$ and train $A$. Define the random matrix
+\begin{equation}\label{eq:H}
+H^t \;=\; (A_S^t)^\top\big(A_S^t(A_S^t)^\top\big)^{\dagger}A_S^t\;\in\R^{n\times n}.
+\end{equation}
+
+\section{Assumptions}
+
+\begin{assumption}[Smoothness]\label{as:L}
+$f$ is differentiable and $\norm{\nabla f(W)-\nabla f(V)}\le L\norm{W-V}$ for all $W,V$.
+Consequently (descent lemma),
+$f(V)\le f(W)+\ip{\nabla f(W)}{V-W}+\tfrac L2\norm{V-W}^2$.
+\end{assumption}
+
+\begin{assumption}[Lower bound]\label{as:inf}
+$f^{\inf}:=\inf_W f(W)>-\infty$.
+\end{assumption}
+
+\begin{assumption}[Sketch]\label{as:sketch}
+The sketches $A_S^0,A_S^1,\dots$ are i.i.d.\ and independent of everything else, and
+$\lmin:=\lambda_{\min}\big(\E[H]\big)>0$.
+\end{assumption}
+
+\begin{assumption}[PL; only for Theorem~\ref{thm:pl}]\label{as:pl}
+$f^\star:=\min f$ exists and $\tfrac12\norm{\nabla f(W)}^2\ge\mu\,(f(W)-f^\star)$ for all $W$.
+\end{assumption}
+
+\section{Three lemmas}
+
+\begin{lemma}[$H$ is an orthogonal projection]\label{lem:proj}
+For any $A\in\R^{r\times n}$, $H=A^\top(AA^\top)^\dagger A$ satisfies $H^\top=H$ and $H^2=H$.
+Hence $\ip{G}{GH}=\norm{GH}^2$ and $\norm{GH}^2=\tr(GHG^\top)$ for every $G\in\R^{m\times n}$.
+\end{lemma}
+\begin{proof}
+$AA^\top$ is symmetric, so its pseudo-inverse $P:=(AA^\top)^\dagger$ is symmetric. This gives
+$H^\top=A^\top P^\top A=H$. One of the Penrose identities is $PMP=P$ for $M=AA^\top$, so
+$H^2=A^\top P(AA^\top)PA=A^\top PA=H$. Then
+$\ip{G}{GH}=\tr(G^\top GH)=\tr(GHG^\top)=\tr(GH H^\top G^\top)=\norm{GH}^2$, using cyclicity
+of the trace and $H=HH^\top$.
+\end{proof}
+
+\begin{lemma}[Solving the $B$-subproblem gives a projected gradient step]\label{lem:step}
+Fix $W$ and $A=A_S$, and let $G=\nabla f(W)$; absorb the scaling $\alpha/r$ into $B$. For
+$\gamma\le1/L$, minimizing the quadratic upper bound from Assumption~\ref{as:L},
+\[
+\min_{B}\; f(W)+\ip{G}{BA}+\tfrac{1}{2\gamma}\norm{BA}^2,
+\]
+has the minimum-norm solution $\hat B=-\gamma\,GA^\top(AA^\top)^\dagger$, and then
+$\hat BA=-\gamma\,GH$. The RAC-LoRA step is therefore
+\begin{equation}\label{eq:update}
+W^{t+1}=W^t-\gamma\,\nabla f(W^t)\,H^t .
+\end{equation}
+If $A$ has orthonormal rows, $(AA^\top)^\dagger=I_r$. One plain GD step on $B$ from $B=0$
+gives $B=-\gamma GA^\top$, which is the same update. This is what the code uses.
+\end{lemma}
+\begin{proof}
+The objective is a convex quadratic in $B$. Its gradient is
+$GA^\top+\tfrac1\gamma BAA^\top$. Setting this to $0$ gives $BAA^\top=-\gamma GA^\top$. The
+minimum-norm solution is $\hat B=-\gamma GA^\top(AA^\top)^\dagger$, so
+$\hat BA=-\gamma G\,A^\top(AA^\top)^\dagger A=-\gamma GH$.
+\end{proof}
+
+\begin{lemma}[$\E H$ for isotropic sketches]\label{lem:EH}
+If $A_S$ has i.i.d.\ $\mathcal N(0,1)$ entries, or is the transpose of the $Q$-factor of
+such a matrix (orthonormal rows), and $r\le n$, then $\E[H]=\tfrac rn I_n$. Hence
+$\lmin=r/n$.
+\end{lemma}
+\begin{proof}
+For any orthogonal $Q\in\R^{n\times n}$, $A_SQ$ has the same distribution as $A_S$
+(rotation invariance), and $H(A_SQ)=Q^\top H(A_S)Q$. So $\E H=Q^\top(\E H)Q$ for every $Q$.
+A matrix that commutes with all orthogonal matrices is $cI$. Taking traces,
+$cn=\E\tr H=\E\operatorname{rank}(A_S)=r$ almost surely, because the trace of a projection is
+its rank and a Gaussian $r\times n$ matrix has rank $r$ almost surely.
+\end{proof}
+
+\section{Main results}
+
+\begin{theorem}[Smooth non-convex]\label{thm:nc}
+Under Assumptions~\ref{as:L}--\ref{as:sketch} and $0<\gamma\le 1/L$, the iterates
+\eqref{eq:update} satisfy
+\[
+\frac1T\sum_{t=0}^{T-1}\E\norm{\nabla f(W^t)}^2\;\le\;\frac{2\,(f(W^0)-f^{\inf})}{\gamma\,\lmin\,T}.
+\]
+\end{theorem}
+\begin{proof}
+Write $G^t=\nabla f(W^t)$.
+
+\emph{Step 1: one-step descent, deterministic in $H^t$.} Apply the descent lemma with
+$V-W=-\gamma G^tH^t$:
+\begin{align*}
+f(W^{t+1})&\le f(W^t)-\gamma\ip{G^t}{G^tH^t}+\tfrac{L\gamma^2}{2}\norm{G^tH^t}^2
+  \use{As.~\ref{as:L}}\\
+&= f(W^t)-\gamma\big(1-\tfrac{L\gamma}{2}\big)\norm{G^tH^t}^2
+  \use{Lemma~\ref{lem:proj}: $\ip{G}{GH}=\norm{GH}^2$}\\
+&\le f(W^t)-\tfrac{\gamma}{2}\norm{G^tH^t}^2
+  \use{$\gamma\le1/L\Rightarrow 1-\tfrac{L\gamma}2\ge\tfrac12$}.
+\end{align*}
+
+\emph{Step 2: average over the fresh sketch.} Let $\mathcal F_t=\sigma(H^0,\dots,H^{t-1})$.
+Then $W^t$ and $G^t$ are $\mathcal F_t$-measurable, and $H^t$ is independent of $\mathcal F_t$:
+\begin{align*}
+\E\big[\norm{G^tH^t}^2\,\big|\,\mathcal F_t\big]
+&=\E\big[\tr(G^tH^t(G^t)^\top)\,\big|\,\mathcal F_t\big]
+  \use{Lemma~\ref{lem:proj}}\\
+&=\tr\big(G^t\,\E[H^t]\,(G^t)^\top\big)
+  \use{As.~\ref{as:sketch}: independence, linearity of trace}\\
+&\ge\lmin\,\tr\big(G^t(G^t)^\top\big)=\lmin\norm{G^t}^2
+  \use{As.~\ref{as:sketch}: $\E H\succeq\lmin I$}.
+\end{align*}
+The last line applies $x^\top\E[H]x\ge\lmin\norm{x}^2$ to each row $x$ of $G^t$.
+
+\emph{Step 3: telescope.} Taking full expectations in Step 1 and using Step 2 gives
+$\E f(W^{t+1})\le\E f(W^t)-\tfrac{\gamma\lmin}{2}\E\norm{G^t}^2$. Summing over
+$t=0,\dots,T-1$:
+\[
+\tfrac{\gamma\lmin}{2}\sum_{t<T}\E\norm{G^t}^2\le f(W^0)-\E f(W^T)\le f(W^0)-f^{\inf}
+\use{As.~\ref{as:inf}}.
+\]
+Dividing by $\tfrac{\gamma\lmin T}{2}$ gives the claim.
+\end{proof}
+
+\begin{corollary}
+With $\gamma=1/L$ and Lemma~\ref{lem:EH}, reaching $\min_{t<T}\E\norm{\nabla f(W^t)}^2\le\varepsilon$
+takes $T\ge\frac nr\cdot\frac{2L(f(W^0)-f^{\inf})}{\varepsilon}$ iterations, which is exactly
+$n/r$ times the FPFT bound. When $r=n$, $H=I$ and the FPFT result is recovered.
+\end{corollary}
+
+\begin{theorem}[PL]\label{thm:pl}
+Under Assumptions~\ref{as:L}, \ref{as:sketch}, \ref{as:pl} and $0<\gamma\le1/L$,
+\[
+\E f(W^T)-f^\star\le\big(1-\gamma\mu\lmin\big)^T\big(f(W^0)-f^\star\big).
+\]
+\end{theorem}
+\begin{proof}
+From Steps 1--2 of Theorem~\ref{thm:nc} (which use only As.~\ref{as:L} and \ref{as:sketch}):
+\begin{align*}
+\E[f(W^{t+1})\mid\mathcal F_t]-f^\star
+&\le f(W^t)-f^\star-\tfrac{\gamma\lmin}{2}\norm{G^t}^2\\
+&\le\big(1-\gamma\mu\lmin\big)\big(f(W^t)-f^\star\big)
+  \use{As.~\ref{as:pl}: $\tfrac12\norm{G^t}^2\ge\mu(f(W^t)-f^\star)$}.
+\end{align*}
+Take full expectations and unroll the recursion. The factor lies in $[0,1)$ because
+$\mu\le L$ (PL and smoothness) and $\lmin\le1$ (the projection satisfies $H\preceq I$).
+\end{proof}
+
+\begin{remark}[The bound is tight for isotropic quadratics]\label{rem:tight}
+Take $f(W)=\tfrac12\norm{W-W^\star}^2$ (so $L=\mu=1$), $\gamma=1$, and isotropic sketches.
+Let $D^t=W^t-W^\star$. Then $D^{t+1}=D^t(I-H^t)$. Since $I-H^t$ is also a projection,
+\[
+\E\big[\norm{D^{t+1}}^2\mid\mathcal F_t\big]=\tr\big(D^t(I-\E H^t)(D^t)^\top\big)=\big(1-\tfrac rn\big)\norm{D^t}^2,
+\]
+with \emph{equality}. So $\E f(W^t)-f^\star=(1-r/n)^t(f(W^0)-f^\star)$ exactly, which matches
+Theorem~\ref{thm:pl}. Experiment~2 in the repository measures this rate: for $\kappa=1$ the
+fitted contraction matches $r/n$, and for $\kappa=10$ it stays above the bound
+$\mu r/(Ln)$.
+\end{remark}
+
+\section{Where the randomness is used}
+
+Randomness enters the proof only in Step~2, in two distinct ways (items 1--2). Item 3
+explains why only one factor is trained.
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{$\E H\succ0$ needs a random sketch.} A fixed $A_S$ with $r<n$ gives a fixed
+projection $H$ with $\lambda_{\min}(H)=0$, so the bound degenerates. Concretely, the iterates
+of a non-randomized asymmetric chain satisfy $W^t-W^0\in\{X: X(I-H)=0\}$. The iterates never
+leave an affine subspace, so they can only reach the minimizer of $f$ restricted to it, not
+$f^\star$. The ``Asym.\ chain (fixed A)'' curves in every experiment show exactly this plateau.
+\item \textbf{Independence from the past.} Step~2 replaces $\E[\tr(G^tH^tG^{t\top})]$ by
+$\tr(G^t\,\E[H]\,G^{t\top})$. This is valid only if $H^t$ is independent of $\mathcal F_t$,
+the history that determines $G^t$. A sketch that is resampled but chosen adaptively, for
+example aligned with past gradients, would need a different argument.
+\item \textbf{Why train only one factor.} When both factors are trained, the map
+$(A,B)\mapsto f(W+BA)$ is not $L$-smooth in $(A,B)$ with a constant independent of
+$\norm A,\norm B$, so Step~1 has no analogue. A step on $(A,B)$ is not of the form
+$-\gamma G\times(\text{a projection})$. This is why the analysis of Chain of LoRA does not go
+through, even though in my experiments the randomly re-initialized chain often does converge,
+only more slowly.
+\end{enumerate}
+
+\section{Extension: Bernoulli-LoRA}
+
+Each step draws $c^t\sim\mathrm{Bernoulli}(p)$, independent of everything else. With
+probability $p$ it takes a left-sketch step, $W^{t+1}=W^t-\gamma H_B^tG^t$ with
+$H_B=B_S(B_S^\top B_S)^\dagger B_S^\top\in\R^{m\times m}$. Otherwise it takes a right-sketch
+step, $W^{t+1}=W^t-\gamma G^tH_A^t$. Lemma~\ref{lem:proj} holds verbatim for $H_B$ acting on
+the left, so Step~1 is unchanged. Step~2 becomes
+\[
+\E\big[\norm{\hat G^t}^2\mid\mathcal F_t\big]
+=p\,\tr\big(G^{t\top}\E[H_B]G^t\big)+(1-p)\,\tr\big(G^t\E[H_A]G^{t\top}\big)
+\ge\big(p\lambda_{\min}^{H_B}+(1-p)\lambda_{\min}^{H_A}\big)\norm{G^t}^2 .
+\]
+Both theorems therefore hold with $\lmin$ replaced by
+$\lambda^p:=p\lambda_{\min}^{H_B}+(1-p)\lambda_{\min}^{H_A}$. For isotropic sketches this is
+$\lambda^p=p\,\tfrac rm+(1-p)\tfrac rn$. When $m<n$ the left sketch is the faster one, and the
+experiments confirm this.
+
+\section{What the experiments check}
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \emph{Plain LoRA stalls exactly at the best rank-$r$ value.} For linear regression this
+value is computable in closed form by reduced-rank regression, and LoRA's final loss agrees
+with it to machine precision (Exp.~1). On another instance ($\kappa=3$), LoRA at
+$\gamma=1/L$ instead settles into a period-2 oscillation above that value, consistent with
+$(A,B)\mapsto f(W^0+BA)$ not being $L$-smooth. At $\gamma=0.5/L$ the same instance converges
+to the best rank-$r$ value (\texttt{tests/test\_core.py}).
+\item \emph{RAC-LoRA and Bernoulli-LoRA reach $f^\star$.} This holds on linear regression,
+logistic regression (where $f^\star$ comes from L-BFGS) and a realizable non-convex MLP
+(where $f^\star=0$) (Exp.~1, 3, 4).
+\item \emph{The rate scales with $r/n$.} For $\kappa=1$ the measured $1-\rho$ matches $\lmin$
+to within about $1\%$ for RAC-LoRA and $4\%$ for Bernoulli-LoRA (Monte-Carlo error over 20
+seeds). For $\kappa=10$ it stays above the bound $\lmin\mu/L$, by a factor of about $2$. The number of iterations to reach a
+fixed accuracy grows linearly in $n/r$ (Exp.~2).
+\end{itemize}
+
+\end{document}

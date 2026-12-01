@@ -1,0 +1,58 @@
+{
+  "FPFT @ 1/L": {
+    "final_gap_median": -1.7763568394002505e-15,
+    "diverged_runs": 0
+  },
+  "LoRA @ 1/L": {
+    "final_gap_median": 0.5777777777777775,
+    "diverged_runs": 0
+  },
+  "Chain of LoRA (fixed init) @ 1/L": {
+    "final_gap_median": 0.8429884811176827,
+    "diverged_runs": 0
+  },
+  "Asym. chain (fixed A) @ 1/L": {
+    "final_gap_median": 2.8001244173141773,
+    "diverged_runs": 0
+  },
+  "Chain of LoRA (random init) @ 1/L": {
+    "final_gap_median": 0.0,
+    "diverged_runs": 0
+  },
+  "RAC-LoRA @ 1/L": {
+    "final_gap_median": 0.0,
+    "diverged_runs": 0
+  },
+  "Bernoulli-LoRA @ 1/L": {
+    "final_gap_median": 8.881784197001252e-16,
+    "diverged_runs": 0
+  },
+  "FPFT @ 0.2/L": {
+    "final_gap_median": -8.881784197001252e-16,
+    "diverged_runs": 0
+  },
+  "LoRA @ 0.2/L": {
+    "final_gap_median": 0.5777777777777828,
+    "diverged_runs": 0
+  },
+  "Chain of LoRA (fixed init) @ 0.2/L": {
+    "final_gap_median": 2.6848540255480757,
+    "diverged_runs": 0
+  },
+  "Asym. chain (fixed A) @ 0.2/L": {
+    "final_gap_median": 2.8001244173141777,
+    "diverged_runs": 0
+  },
+  "Chain of LoRA (random init) @ 0.2/L": {
+    "final_gap_median": 2.6990857637798626e-07,
+    "diverged_runs": 0
+  },
+  "RAC-LoRA @ 0.2/L": {
+    "final_gap_median": 9.246584831146265e-09,
+    "diverged_runs": 0
+  },
+  "Bernoulli-LoRA @ 0.2/L": {
+    "final_gap_median": 1.0190842836266256e-08,
+    "diverged_runs": 0
+  }
+}

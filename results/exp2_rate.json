@@ -1,0 +1,578 @@
+[
+  {
+    "kappa": 1.0,
+    "n": 20,
+    "r": 1,
+    "method": "RAC-LoRA",
+    "lam": 0.05,
+    "theory": 0.05,
+    "measured": 0.050238170647767255
+  },
+  {
+    "kappa": 1.0,
+    "n": 20,
+    "r": 1,
+    "method": "Bernoulli-LoRA",
+    "lam": 0.05,
+    "theory": 0.05,
+    "measured": 0.04996191469064892
+  },
+  {
+    "kappa": 1.0,
+    "n": 20,
+    "r": 2,
+    "method": "RAC-LoRA",
+    "lam": 0.1,
+    "theory": 0.1,
+    "measured": 0.10134576689521957
+  },
+  {
+    "kappa": 1.0,
+    "n": 20,
+    "r": 2,
+    "method": "Bernoulli-LoRA",
+    "lam": 0.1,
+    "theory": 0.1,
+    "measured": 0.10133445940365204
+  },
+  {
+    "kappa": 1.0,
+    "n": 20,
+    "r": 4,
+    "method": "RAC-LoRA",
+    "lam": 0.2,
+    "theory": 0.2,
+    "measured": 0.20054679047857416
+  },
+  {
+    "kappa": 1.0,
+    "n": 20,
+    "r": 4,
+    "method": "Bernoulli-LoRA",
+    "lam": 0.2,
+    "theory": 0.2,
+    "measured": 0.2025126660469363
+  },
+  {
+    "kappa": 1.0,
+    "n": 20,
+    "r": 8,
+    "method": "RAC-LoRA",
+    "lam": 0.4,
+    "theory": 0.4,
+    "measured": 0.4032805568524511
+  },
+  {
+    "kappa": 1.0,
+    "n": 20,
+    "r": 8,
+    "method": "Bernoulli-LoRA",
+    "lam": 0.4,
+    "theory": 0.4,
+    "measured": 0.40614912074194465
+  },
+  {
+    "kappa": 1.0,
+    "n": 40,
+    "r": 1,
+    "method": "RAC-LoRA",
+    "lam": 0.025,
+    "theory": 0.025,
+    "measured": 0.02493329687949053
+  },
+  {
+    "kappa": 1.0,
+    "n": 40,
+    "r": 1,
+    "method": "Bernoulli-LoRA",
+    "lam": 0.037500000000000006,
+    "theory": 0.037500000000000006,
+    "measured": 0.037590883092407545
+  },
+  {
+    "kappa": 1.0,
+    "n": 40,
+    "r": 2,
+    "method": "RAC-LoRA",
+    "lam": 0.05,
+    "theory": 0.05,
+    "measured": 0.049451872687663934
+  },
+  {
+    "kappa": 1.0,
+    "n": 40,
+    "r": 2,
+    "method": "Bernoulli-LoRA",
+    "lam": 0.07500000000000001,
+    "theory": 0.07500000000000001,
+    "measured": 0.07371481139270608
+  },
+  {
+    "kappa": 1.0,
+    "n": 40,
+    "r": 4,
+    "method": "RAC-LoRA",
+    "lam": 0.1,
+    "theory": 0.1,
+    "measured": 0.1001637193840752
+  },
+  {
+    "kappa": 1.0,
+    "n": 40,
+    "r": 4,
+    "method": "Bernoulli-LoRA",
+    "lam": 0.15000000000000002,
+    "theory": 0.15000000000000002,
+    "measured": 0.15038130646208459
+  },
+  {
+    "kappa": 1.0,
+    "n": 40,
+    "r": 8,
+    "method": "RAC-LoRA",
+    "lam": 0.2,
+    "theory": 0.2,
+    "measured": 0.19916937867791096
+  },
+  {
+    "kappa": 1.0,
+    "n": 40,
+    "r": 8,
+    "method": "Bernoulli-LoRA",
+    "lam": 0.30000000000000004,
+    "theory": 0.30000000000000004,
+    "measured": 0.3129566402073074
+  },
+  {
+    "kappa": 1.0,
+    "n": 80,
+    "r": 1,
+    "method": "RAC-LoRA",
+    "lam": 0.0125,
+    "theory": 0.0125,
+    "measured": 0.012543166784826254
+  },
+  {
+    "kappa": 1.0,
+    "n": 80,
+    "r": 1,
+    "method": "Bernoulli-LoRA",
+    "lam": 0.03125,
+    "theory": 0.03125,
+    "measured": 0.031034863603786933
+  },
+  {
+    "kappa": 1.0,
+    "n": 80,
+    "r": 2,
+    "method": "RAC-LoRA",
+    "lam": 0.025,
+    "theory": 0.025,
+    "measured": 0.0249345143873273
+  },
+  {
+    "kappa": 1.0,
+    "n": 80,
+    "r": 2,
+    "method": "Bernoulli-LoRA",
+    "lam": 0.0625,
+    "theory": 0.0625,
+    "measured": 0.06255036141059933
+  },
+  {
+    "kappa": 1.0,
+    "n": 80,
+    "r": 4,
+    "method": "RAC-LoRA",
+    "lam": 0.05,
+    "theory": 0.05,
+    "measured": 0.049618380615065516
+  },
+  {
+    "kappa": 1.0,
+    "n": 80,
+    "r": 4,
+    "method": "Bernoulli-LoRA",
+    "lam": 0.125,
+    "theory": 0.125,
+    "measured": 0.12018593658592769
+  },
+  {
+    "kappa": 1.0,
+    "n": 80,
+    "r": 8,
+    "method": "RAC-LoRA",
+    "lam": 0.1,
+    "theory": 0.1,
+    "measured": 0.09995012018803429
+  },
+  {
+    "kappa": 1.0,
+    "n": 80,
+    "r": 8,
+    "method": "Bernoulli-LoRA",
+    "lam": 0.25,
+    "theory": 0.25,
+    "measured": 0.24728581547589668
+  },
+  {
+    "kappa": 1.0,
+    "n": 160,
+    "r": 1,
+    "method": "RAC-LoRA",
+    "lam": 0.00625,
+    "theory": 0.00625,
+    "measured": 0.0062647173363865605
+  },
+  {
+    "kappa": 1.0,
+    "n": 160,
+    "r": 1,
+    "method": "Bernoulli-LoRA",
+    "lam": 0.028125,
+    "theory": 0.028125,
+    "measured": 0.028067472082821787
+  },
+  {
+    "kappa": 1.0,
+    "n": 160,
+    "r": 2,
+    "method": "RAC-LoRA",
+    "lam": 0.0125,
+    "theory": 0.0125,
+    "measured": 0.012488915858532845
+  },
+  {
+    "kappa": 1.0,
+    "n": 160,
+    "r": 2,
+    "method": "Bernoulli-LoRA",
+    "lam": 0.05625,
+    "theory": 0.05625,
+    "measured": 0.05844443849935499
+  },
+  {
+    "kappa": 1.0,
+    "n": 160,
+    "r": 4,
+    "method": "RAC-LoRA",
+    "lam": 0.025,
+    "theory": 0.025,
+    "measured": 0.025050752884978045
+  },
+  {
+    "kappa": 1.0,
+    "n": 160,
+    "r": 4,
+    "method": "Bernoulli-LoRA",
+    "lam": 0.1125,
+    "theory": 0.1125,
+    "measured": 0.11237021751266807
+  },
+  {
+    "kappa": 1.0,
+    "n": 160,
+    "r": 8,
+    "method": "RAC-LoRA",
+    "lam": 0.05,
+    "theory": 0.05,
+    "measured": 0.050158173973789855
+  },
+  {
+    "kappa": 1.0,
+    "n": 160,
+    "r": 8,
+    "method": "Bernoulli-LoRA",
+    "lam": 0.225,
+    "theory": 0.225,
+    "measured": 0.22775367432490445
+  },
+  {
+    "kappa": 10.0,
+    "n": 20,
+    "r": 1,
+    "method": "RAC-LoRA",
+    "lam": 0.05,
+    "theory": 0.005,
+    "measured": 0.010813114668225987
+  },
+  {
+    "kappa": 10.0,
+    "n": 20,
+    "r": 1,
+    "method": "Bernoulli-LoRA",
+    "lam": 0.05,
+    "theory": 0.005,
+    "measured": 0.010663811608518148
+  },
+  {
+    "kappa": 10.0,
+    "n": 20,
+    "r": 2,
+    "method": "RAC-LoRA",
+    "lam": 0.1,
+    "theory": 0.01,
+    "measured": 0.021412739952507143
+  },
+  {
+    "kappa": 10.0,
+    "n": 20,
+    "r": 2,
+    "method": "Bernoulli-LoRA",
+    "lam": 0.1,
+    "theory": 0.01,
+    "measured": 0.020666757783938228
+  },
+  {
+    "kappa": 10.0,
+    "n": 20,
+    "r": 4,
+    "method": "RAC-LoRA",
+    "lam": 0.2,
+    "theory": 0.02,
+    "measured": 0.04261442595144582
+  },
+  {
+    "kappa": 10.0,
+    "n": 20,
+    "r": 4,
+    "method": "Bernoulli-LoRA",
+    "lam": 0.2,
+    "theory": 0.02,
+    "measured": 0.0421367658118903
+  },
+  {
+    "kappa": 10.0,
+    "n": 20,
+    "r": 8,
+    "method": "RAC-LoRA",
+    "lam": 0.4,
+    "theory": 0.04,
+    "measured": 0.08371917299310283
+  },
+  {
+    "kappa": 10.0,
+    "n": 20,
+    "r": 8,
+    "method": "Bernoulli-LoRA",
+    "lam": 0.4,
+    "theory": 0.04,
+    "measured": 0.08301423960380183
+  },
+  {
+    "kappa": 10.0,
+    "n": 40,
+    "r": 1,
+    "method": "RAC-LoRA",
+    "lam": 0.025,
+    "theory": 0.0025,
+    "measured": 0.005474838623820477
+  },
+  {
+    "kappa": 10.0,
+    "n": 40,
+    "r": 1,
+    "method": "Bernoulli-LoRA",
+    "lam": 0.037500000000000006,
+    "theory": 0.0037500000000000007,
+    "measured": 0.008051269900221092
+  },
+  {
+    "kappa": 10.0,
+    "n": 40,
+    "r": 2,
+    "method": "RAC-LoRA",
+    "lam": 0.05,
+    "theory": 0.005,
+    "measured": 0.01091286061640917
+  },
+  {
+    "kappa": 10.0,
+    "n": 40,
+    "r": 2,
+    "method": "Bernoulli-LoRA",
+    "lam": 0.07500000000000001,
+    "theory": 0.0075000000000000015,
+    "measured": 0.01604766616924691
+  },
+  {
+    "kappa": 10.0,
+    "n": 40,
+    "r": 4,
+    "method": "RAC-LoRA",
+    "lam": 0.1,
+    "theory": 0.01,
+    "measured": 0.021787505597177126
+  },
+  {
+    "kappa": 10.0,
+    "n": 40,
+    "r": 4,
+    "method": "Bernoulli-LoRA",
+    "lam": 0.15000000000000002,
+    "theory": 0.015000000000000003,
+    "measured": 0.03216697721235895
+  },
+  {
+    "kappa": 10.0,
+    "n": 40,
+    "r": 8,
+    "method": "RAC-LoRA",
+    "lam": 0.2,
+    "theory": 0.02,
+    "measured": 0.04347316458095296
+  },
+  {
+    "kappa": 10.0,
+    "n": 40,
+    "r": 8,
+    "method": "Bernoulli-LoRA",
+    "lam": 0.30000000000000004,
+    "theory": 0.030000000000000006,
+    "measured": 0.06362707584299188
+  },
+  {
+    "kappa": 10.0,
+    "n": 80,
+    "r": 1,
+    "method": "RAC-LoRA",
+    "lam": 0.0125,
+    "theory": 0.00125,
+    "measured": 0.0027866525834119305
+  },
+  {
+    "kappa": 10.0,
+    "n": 80,
+    "r": 1,
+    "method": "Bernoulli-LoRA",
+    "lam": 0.03125,
+    "theory": 0.003125,
+    "measured": 0.006714205339638735
+  },
+  {
+    "kappa": 10.0,
+    "n": 80,
+    "r": 2,
+    "method": "RAC-LoRA",
+    "lam": 0.025,
+    "theory": 0.0025,
+    "measured": 0.005577683351312923
+  },
+  {
+    "kappa": 10.0,
+    "n": 80,
+    "r": 2,
+    "method": "Bernoulli-LoRA",
+    "lam": 0.0625,
+    "theory": 0.00625,
+    "measured": 0.013613180986130735
+  },
+  {
+    "kappa": 10.0,
+    "n": 80,
+    "r": 4,
+    "method": "RAC-LoRA",
+    "lam": 0.05,
+    "theory": 0.005,
+    "measured": 0.01118180822179704
+  },
+  {
+    "kappa": 10.0,
+    "n": 80,
+    "r": 4,
+    "method": "Bernoulli-LoRA",
+    "lam": 0.125,
+    "theory": 0.0125,
+    "measured": 0.026972912807332605
+  },
+  {
+    "kappa": 10.0,
+    "n": 80,
+    "r": 8,
+    "method": "RAC-LoRA",
+    "lam": 0.1,
+    "theory": 0.01,
+    "measured": 0.022234639138935752
+  },
+  {
+    "kappa": 10.0,
+    "n": 80,
+    "r": 8,
+    "method": "Bernoulli-LoRA",
+    "lam": 0.25,
+    "theory": 0.025,
+    "measured": 0.05404293158762896
+  },
+  {
+    "kappa": 10.0,
+    "n": 160,
+    "r": 1,
+    "method": "RAC-LoRA",
+    "lam": 0.00625,
+    "theory": 0.000625,
+    "measured": 0.001416999067009761
+  },
+  {
+    "kappa": 10.0,
+    "n": 160,
+    "r": 1,
+    "method": "Bernoulli-LoRA",
+    "lam": 0.028125,
+    "theory": 0.0028125,
+    "measured": 0.006149945526454537
+  },
+  {
+    "kappa": 10.0,
+    "n": 160,
+    "r": 2,
+    "method": "RAC-LoRA",
+    "lam": 0.0125,
+    "theory": 0.00125,
+    "measured": 0.0028341042503201574
+  },
+  {
+    "kappa": 10.0,
+    "n": 160,
+    "r": 2,
+    "method": "Bernoulli-LoRA",
+    "lam": 0.05625,
+    "theory": 0.005625,
+    "measured": 0.012446770324096912
+  },
+  {
+    "kappa": 10.0,
+    "n": 160,
+    "r": 4,
+    "method": "RAC-LoRA",
+    "lam": 0.025,
+    "theory": 0.0025,
+    "measured": 0.005663872752633026
+  },
+  {
+    "kappa": 10.0,
+    "n": 160,
+    "r": 4,
+    "method": "Bernoulli-LoRA",
+    "lam": 0.1125,
+    "theory": 0.01125,
+    "measured": 0.024827265719128522
+  },
+  {
+    "kappa": 10.0,
+    "n": 160,
+    "r": 8,
+    "method": "RAC-LoRA",
+    "lam": 0.05,
+    "theory": 0.005,
+    "measured": 0.011273848721730872
+  },
+  {
+    "kappa": 10.0,
+    "n": 160,
+    "r": 8,
+    "method": "Bernoulli-LoRA",
+    "lam": 0.225,
+    "theory": 0.0225,
+    "measured": 0.049030972606469714
+  }
+]

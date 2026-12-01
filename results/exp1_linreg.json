@@ -1,0 +1,143 @@
+{
+  "problem": "linreg(m=20,n=40,kappa=10)",
+  "f_star": 0.0897483222387061,
+  "L": 10.0,
+  "mu": 1.0,
+  "ranks": {
+    "1": {
+      "FPFT": {
+        "lr": 0.1,
+        "final_gap_median": -1.3877787807814457e-17,
+        "final_gap_max": -1.3877787807814457e-17,
+        "final_gradnorm2_median": 6.672820071595315e-30
+      },
+      "LoRA": {
+        "lr": 0.1,
+        "final_gap_median": 31.640331370256387,
+        "final_gap_max": 31.640331370256387,
+        "final_gradnorm2_median": 342.891780110589
+      },
+      "Chain of LoRA (fixed init)": {
+        "lr": 0.1,
+        "final_gap_median": 6.8861545352695686,
+        "final_gap_max": 7.0833332900336154,
+        "final_gradnorm2_median": 41.94507286500843
+      },
+      "Asym. chain (fixed A)": {
+        "lr": 0.1,
+        "final_gap_median": 35.331205919092284,
+        "final_gap_max": 35.92121644671417,
+        "final_gradnorm2_median": 382.514321411103
+      },
+      "Chain of LoRA (random init)": {
+        "lr": 0.1,
+        "final_gap_median": 0.02742292690924461,
+        "final_gap_max": 0.034704519930173414,
+        "final_gradnorm2_median": 0.12756362104269167
+      },
+      "RAC-LoRA": {
+        "lr": 0.1,
+        "final_gap_median": 1.5010551329686095e-07,
+        "final_gap_max": 1.7674234864539784e-07,
+        "final_gradnorm2_median": 3.8198523514794126e-07
+      },
+      "Bernoulli-LoRA": {
+        "lr": 0.1,
+        "final_gap_median": 8.25390589209718e-11,
+        "final_gap_max": 1.2355691469956298e-10,
+        "final_gradnorm2_median": 1.8394498331175085e-10
+      },
+      "best_rank_r_gap": 31.640331370256387
+    },
+    "4": {
+      "FPFT": {
+        "lr": 0.1,
+        "final_gap_median": -1.3877787807814457e-17,
+        "final_gap_max": -1.3877787807814457e-17,
+        "final_gradnorm2_median": 6.672820071595315e-30
+      },
+      "LoRA": {
+        "lr": 0.1,
+        "final_gap_median": 19.08054034804383,
+        "final_gap_max": 19.080540348043833,
+        "final_gradnorm2_median": 175.8739183780894
+      },
+      "Chain of LoRA (fixed init)": {
+        "lr": 0.1,
+        "final_gap_median": 5.96518366713077,
+        "final_gap_max": 6.15977234680596,
+        "final_gradnorm2_median": 36.31674018436715
+      },
+      "Asym. chain (fixed A)": {
+        "lr": 0.1,
+        "final_gap_median": 32.21112740839036,
+        "final_gap_max": 33.76000483595989,
+        "final_gradnorm2_median": 342.8592834750277
+      },
+      "Chain of LoRA (random init)": {
+        "lr": 0.1,
+        "final_gap_median": 2.5227533714811123e-08,
+        "final_gap_max": 9.383445656596656e-08,
+        "final_gradnorm2_median": 1.058935674676561e-07
+      },
+      "RAC-LoRA": {
+        "lr": 0.1,
+        "final_gap_median": -1.3877787807814457e-17,
+        "final_gap_max": 0.0,
+        "final_gradnorm2_median": 4.245086495426967e-27
+      },
+      "Bernoulli-LoRA": {
+        "lr": 0.1,
+        "final_gap_median": 0.0,
+        "final_gap_max": 0.0,
+        "final_gradnorm2_median": 1.8662774428965658e-29
+      },
+      "best_rank_r_gap": 19.08054034804383
+    },
+    "8": {
+      "FPFT": {
+        "lr": 0.1,
+        "final_gap_median": -1.3877787807814457e-17,
+        "final_gap_max": -1.3877787807814457e-17,
+        "final_gradnorm2_median": 6.672820071595315e-30
+      },
+      "LoRA": {
+        "lr": 0.1,
+        "final_gap_median": 9.822263728045257,
+        "final_gap_max": 9.822263728045257,
+        "final_gradnorm2_median": 83.97685022980271
+      },
+      "Chain of LoRA (fixed init)": {
+        "lr": 0.1,
+        "final_gap_median": 4.764603828607727,
+        "final_gap_max": 4.90043800902868,
+        "final_gradnorm2_median": 27.754691309248447
+      },
+      "Asym. chain (fixed A)": {
+        "lr": 0.1,
+        "final_gap_median": 27.81004503519816,
+        "final_gap_max": 28.944382672967166,
+        "final_gradnorm2_median": 273.42988202471605
+      },
+      "Chain of LoRA (random init)": {
+        "lr": 0.1,
+        "final_gap_median": 0.0,
+        "final_gap_max": 1.1102230246251565e-16,
+        "final_gradnorm2_median": 5.2159529786270406e-17
+      },
+      "RAC-LoRA": {
+        "lr": 0.1,
+        "final_gap_median": 0.0,
+        "final_gap_max": 0.0,
+        "final_gradnorm2_median": 1.6105814478695425e-29
+      },
+      "Bernoulli-LoRA": {
+        "lr": 0.1,
+        "final_gap_median": -1.3877787807814457e-17,
+        "final_gap_max": 0.0,
+        "final_gradnorm2_median": 1.0228474003793088e-29
+      },
+      "best_rank_r_gap": 9.822263728045257
+    }
+  }
+}
